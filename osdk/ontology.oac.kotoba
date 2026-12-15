@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5120
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aircargogroundops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5120")
+  (:iri-base "https://itonami.cloud/ns/air-cargo-ground-ops#")
+
+  (class :air-cargo-ground-ops/CargoManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/manifestId)
+    (:required [:air-cargo-ground-ops/manifestId :air-cargo-ground-ops/awbNumber :air-cargo-ground-ops/totalWeightKg :air-cargo-ground-ops/originAirport :air-cargo-ground-ops/destinationAirport])
+    (:invariant "CargoManifest.totalWeightKg <= AirWaybill.declaredMaxWeightKg")
+    (:meaning "Ensures cargo manifest weight does not exceed declared AWB limits."))
+
+  (class :air-cargo-ground-ops/AirWaybill
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/awbId)
+    (:required [:air-cargo-ground-ops/awbId :air-cargo-ground-ops/carrierCode :air-cargo-ground-ops/consignmentStatus :air-cargo-ground-ops/dangerousGoodsFlag :air-cargo-ground-ops/issuedAt :air-cargo-ground-ops/manifestId])
+    (:invariant "WarehouseZone.currentLoadKg <= WarehouseZone.capacityKg")
+    (:meaning "Prevents overloading a warehouse zone beyond its rated capacity."))
+
+  (class :air-cargo-ground-ops/GroundOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/operationId)
+    (:required [:air-cargo-ground-ops/operationId :air-cargo-ground-ops/operationType :air-cargo-ground-ops/scheduledStart :air-cargo-ground-ops/scheduledEnd :air-cargo-ground-ops/assignedDock :air-cargo-ground-ops/completed :air-cargo-ground-ops/awbId])
+    (:invariant "For all AirworthinessFlag linked to an AirWaybill: resolved == true when consignmentStatus == 'DELIVERED'")
+    (:meaning "Requires all airworthiness flags to be resolved before a waybill can advance to DELIVERED status."))
+
+  (class :air-cargo-ground-ops/GseMaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/maintenanceId)
+    (:required [:air-cargo-ground-ops/maintenanceId :air-cargo-ground-ops/equipmentId :air-cargo-ground-ops/contractorName :air-cargo-ground-ops/estimatedCostUsd :air-cargo-ground-ops/dueDate :air-cargo-ground-ops/completed :air-cargo-ground-ops/zoneId])
+    (:invariant "GseMaintenanceRecord.dueDate >= now when completed == false")
+    (:meaning "Ensures GSE maintenance is procured before the due date elapses."))
+
+  (class :air-cargo-ground-ops/AirworthinessFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/flagId)
+    (:required [:air-cargo-ground-ops/flagId :air-cargo-ground-ops/flagType :air-cargo-ground-ops/severity :air-cargo-ground-ops/raisedAt :air-cargo-ground-ops/resolved :air-cargo-ground-ops/awbId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flag raised when weight-and-balance, dangerous goods, or airworthiness concerns are detected."))
+
+  (class :air-cargo-ground-ops/WarehouseZone
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-ground-ops/DomainGovernedArtifact])
+    (:primary-key :air-cargo-ground-ops/zoneId)
+    (:required [:air-cargo-ground-ops/zoneId :air-cargo-ground-ops/zoneName :air-cargo-ground-ops/capacityKg :air-cargo-ground-ops/currentLoadKg :air-cargo-ground-ops/active :air-cargo-ground-ops/operationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical zone within the cargo warehouse used for staging, sorting, or storage."))
+
+  (relation :air-cargo-ground-ops/manifestHasWaybill
+    (:from :air-cargo-ground-ops/CargoManifest)
+    (:to :air-cargo-ground-ops/AirWaybill)
+    (:foreign-key :air-cargo-ground-ops/manifestId))
+
+  (relation :air-cargo-ground-ops/waybillTriggersOperation
+    (:from :air-cargo-ground-ops/AirWaybill)
+    (:to :air-cargo-ground-ops/GroundOperation)
+    (:foreign-key :air-cargo-ground-ops/awbId))
+
+  (relation :air-cargo-ground-ops/operationUsesZone
+    (:from :air-cargo-ground-ops/GroundOperation)
+    (:to :air-cargo-ground-ops/WarehouseZone)
+    (:foreign-key :air-cargo-ground-ops/operationId))
+
+  (relation :air-cargo-ground-ops/waybillRaisesFlag
+    (:from :air-cargo-ground-ops/AirWaybill)
+    (:to :air-cargo-ground-ops/AirworthinessFlag)
+    (:foreign-key :air-cargo-ground-ops/awbId))
+
+  (relation :air-cargo-ground-ops/zoneRequiresMaintenance
+    (:from :air-cargo-ground-ops/WarehouseZone)
+    (:to :air-cargo-ground-ops/GseMaintenanceRecord)
+    (:foreign-key :air-cargo-ground-ops/zoneId))
+
+  (action :air-cargo-ground-ops/register-cargo-manifest
+    (:target :air-cargo-ground-ops/CargoManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new cargo manifest record with weight, routing, and AWB linkage."))
+
+  (action :air-cargo-ground-ops/schedule-ground-operation
+    (:target :air-cargo-ground-ops/GroundOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a new ground operation event with dock assignment and timing."))
+
+  (action :air-cargo-ground-ops/raise-airworthiness-flag
+    (:target :air-cargo-ground-ops/AirworthinessFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a weight-and-balance, dangerous goods, or airworthiness concern on a shipment."))
+
+  (action :air-cargo-ground-ops/procure-gse-maintenance
+    (:target :air-cargo-ground-ops/GseMaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a maintenance procurement record with a registered contractor."))
+
+  (action :air-cargo-ground-ops/complete-ground-operation
+    (:target :air-cargo-ground-ops/GroundOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a ground operation as completed and update zone load metrics."))
+
+)
