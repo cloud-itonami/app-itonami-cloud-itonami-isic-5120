@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AirWaybill } from './AirWaybill.js';
-import type { WarehouseZone } from './WarehouseZone.js';
+import type { Isic5120ConceptNode } from './Isic5120ConceptNode.js';
+import type { Isic5120Receipt } from './Isic5120Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GroundOperation {
+export namespace Isic5120SchemeEntry {
   export type PropertyKeys =
-    | 'assignedDock'
-    | 'awbId'
-    | 'completed'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationId'
-    | 'operationType'
-    | 'scheduledEnd'
-    | 'scheduledStart'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly waybills: $SingleLinkAccessor<AirWaybill>;
-    readonly zones: WarehouseZone.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic5120ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic5120Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedDock'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly assignedDock: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AwbId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Completed'
+     *   display name: 'CodebookDigest'
      */
-    readonly completed: $PropType['boolean'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,33 @@ export namespace GroundOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RevisionLabel'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'SchemeCode'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace GroundOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GroundOperation, GroundOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5120SchemeEntry, Isic5120SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroundOperation.Props = keyof GroundOperation.Props,
-  > = $Osdk.Instance<GroundOperation, OPTIONS, K>;
+    K extends keyof Isic5120SchemeEntry.Props = keyof Isic5120SchemeEntry.Props,
+  > = $Osdk.Instance<Isic5120SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroundOperation.Props = keyof GroundOperation.Props,
+    K extends keyof Isic5120SchemeEntry.Props = keyof Isic5120SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GroundOperation extends $ObjectTypeDefinition {
+export interface Isic5120SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GroundOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic5120SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GroundOperation.ObjectSet;
-    props: GroundOperation.Props;
-    linksType: GroundOperation.Links;
-    strictProps: GroundOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'GroundOperation';
-    description: 'A scheduled ground operation event such as loading, ramp handling, or warehouse processing.';
-    displayName: 'Ground Operation';
+    objectSet: Isic5120SchemeEntry.ObjectSet;
+    props: Isic5120SchemeEntry.Props;
+    linksType: Isic5120SchemeEntry.Links;
+    strictProps: Isic5120SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic5120SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-5120).';
+    displayName: 'ISIC-5120 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +166,39 @@ export interface GroundOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      waybills: $ObjectMetadata.Link<AirWaybill, false>;
-      zones: $ObjectMetadata.Link<WarehouseZone, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic5120ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic5120Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedDock'
+       *   display name: 'CanonicalParentScheme'
        */
-      assignedDock: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AwbId'
+       *   display name: 'CanonicalTargetId'
        */
-      awbId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Completed'
+       *   display name: 'CodebookDigest'
        */
-      completed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +226,33 @@ export interface GroundOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RevisionLabel'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'SchemeCode'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface GroundOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GroundOperation';
+    rid: 'ri.Isic5120SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GroundOperation = {
+export const Isic5120SchemeEntry = {
   type: 'object',
-  apiName: 'GroundOperation',
+  apiName: 'Isic5120SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GroundOperation',
+    rid: 'ri.Isic5120SchemeEntry',
   },
-} satisfies GroundOperation & { internalDoNotUseMetadata: { rid: string } } as GroundOperation;
+} satisfies Isic5120SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic5120SchemeEntry;

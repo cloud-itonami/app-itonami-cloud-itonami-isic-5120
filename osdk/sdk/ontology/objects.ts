@@ -1,6 +1,6 @@
-export { AirWaybill } from './objects/AirWaybill.js';
-export { AirworthinessFlag } from './objects/AirworthinessFlag.js';
-export { CargoManifest } from './objects/CargoManifest.js';
-export { GroundOperation } from './objects/GroundOperation.js';
-export { GseMaintenanceRecord } from './objects/GseMaintenanceRecord.js';
-export { WarehouseZone } from './objects/WarehouseZone.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5120ConceptNode } from './objects/Isic5120ConceptNode.js';
+export { Isic5120CrosswalkEdge } from './objects/Isic5120CrosswalkEdge.js';
+export { Isic5120Receipt } from './objects/Isic5120Receipt.js';
+export { Isic5120SchemeEntry } from './objects/Isic5120SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

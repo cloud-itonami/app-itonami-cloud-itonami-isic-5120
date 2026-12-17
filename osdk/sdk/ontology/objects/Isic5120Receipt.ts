@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AirWaybill } from './AirWaybill.js';
+import type { Isic5120SchemeEntry } from './Isic5120SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AirworthinessFlag {
+export namespace Isic5120Receipt {
   export type PropertyKeys =
-    | 'awbId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flagId'
-    | 'flagType'
     | 'governanceStatus'
-    | 'raisedAt'
-    | 'resolved'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly waybills: $SingleLinkAccessor<AirWaybill>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5120SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AwbId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +64,45 @@ export namespace AirworthinessFlag {
     /**
      *   property status: active
      *
-     *   display name: 'FlagId'
-     */
-    readonly flagId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlagType'
-     */
-    readonly flagType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RaisedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly raisedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'ReceiptId'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AirworthinessFlag {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AirworthinessFlag, AirworthinessFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5120Receipt, Isic5120Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirworthinessFlag.Props = keyof AirworthinessFlag.Props,
-  > = $Osdk.Instance<AirworthinessFlag, OPTIONS, K>;
+    K extends keyof Isic5120Receipt.Props = keyof Isic5120Receipt.Props,
+  > = $Osdk.Instance<Isic5120Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirworthinessFlag.Props = keyof AirworthinessFlag.Props,
+    K extends keyof Isic5120Receipt.Props = keyof Isic5120Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AirworthinessFlag extends $ObjectTypeDefinition {
+export interface Isic5120Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AirworthinessFlag';
-  primaryKeyApiName: 'flagId';
+  apiName: 'Isic5120Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AirworthinessFlag.ObjectSet;
-    props: AirworthinessFlag.Props;
-    linksType: AirworthinessFlag.Links;
-    strictProps: AirworthinessFlag.StrictProps;
-    requiredProps: 'flagId';
-    apiName: 'AirworthinessFlag';
-    description: 'A flag raised when weight-and-balance, dangerous goods, or airworthiness concerns are detected.';
-    displayName: 'Airworthiness Flag';
+    objectSet: Isic5120Receipt.ObjectSet;
+    props: Isic5120Receipt.Props;
+    linksType: Isic5120Receipt.Links;
+    strictProps: Isic5120Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5120Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5120.';
+    displayName: 'ISIC-5120 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface AirworthinessFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      waybills: $ObjectMetadata.Link<AirWaybill, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5120SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'flagId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AwbId'
+       *   display name: 'CanonicalTargetId'
        */
-      awbId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +199,45 @@ export interface AirworthinessFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlagId'
-       */
-      flagId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlagType'
-       */
-      flagType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RaisedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      raisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'ReceiptId'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AirworthinessFlag extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AirworthinessFlag';
+    rid: 'ri.Isic5120Receipt';
     status: 'ACTIVE';
-    titleProperty: 'flagId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AirworthinessFlag = {
+export const Isic5120Receipt = {
   type: 'object',
-  apiName: 'AirworthinessFlag',
+  apiName: 'Isic5120Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'flagId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AirworthinessFlag',
+    rid: 'ri.Isic5120Receipt',
   },
-} satisfies AirworthinessFlag & { internalDoNotUseMetadata: { rid: string } } as AirworthinessFlag;
+} satisfies Isic5120Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5120Receipt;

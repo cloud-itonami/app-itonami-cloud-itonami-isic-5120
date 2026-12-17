@@ -1,22 +1,16 @@
-export {
-  completeGroundOperation,
-  procureGseMaintenance,
-  raiseAirworthinessFlag,
-  registerCargoManifest,
-  scheduleGroundOperation,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AirWaybill,
-  AirworthinessFlag,
-  CargoManifest,
-  GroundOperation,
-  GseMaintenanceRecord,
-  WarehouseZone,
+  RepositoryAnchor,
+  Isic5120ConceptNode,
+  Isic5120CrosswalkEdge,
+  Isic5120Receipt,
+  Isic5120SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
