@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-5120" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-512-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.aircargogroundops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic5120" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic5120" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Air Cargo Ground Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 5120 freight air transport ground logistics scheduling, covering cargo manifests, AWB records, warehouse/ramp operations, GSE maintenance, and airworthiness compliance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/air-cargo-ground-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-5120 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-5120: cloud-itonami-isic-5120" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic5120ToRepositoryAnchor",
+    "fromObject": "Isic5120SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic5120ToCanonicalParent",
+    "fromObject": "Isic5120SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-5120-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CargoManifest": "manifestId",
-  "AirWaybill": "awbId",
-  "GroundOperation": "operationId",
-  "GseMaintenanceRecord": "maintenanceId",
-  "AirworthinessFlag": "flagId",
-  "WarehouseZone": "zoneId"
+  "Isic5120SchemeEntry": "schemeEntryId",
+  "Isic5120ConceptNode": "conceptNodeId",
+  "Isic5120CrosswalkEdge": "crosswalkEdgeId",
+  "Isic5120Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-cargo-manifest": {
-    "objectType": "CargoManifest",
-    "primaryKey": "manifestId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic5120SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-ground-operation": {
-    "objectType": "GroundOperation",
-    "primaryKey": "operationId"
+  "register-concept-node": {
+    "objectType": "Isic5120ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "raise-airworthiness-flag": {
-    "objectType": "AirworthinessFlag",
-    "primaryKey": "flagId"
-  },
-  "procure-gse-maintenance": {
-    "objectType": "GseMaintenanceRecord",
-    "primaryKey": "maintenanceId"
-  },
-  "complete-ground-operation": {
-    "objectType": "GroundOperation",
-    "primaryKey": "operationId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic5120CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

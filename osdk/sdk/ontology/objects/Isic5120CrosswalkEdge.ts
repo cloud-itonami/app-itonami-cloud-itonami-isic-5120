@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CargoManifest } from './CargoManifest.js';
-import type { GroundOperation } from './GroundOperation.js';
-import type { AirworthinessFlag } from './AirworthinessFlag.js';
+import type { Isic5120ConceptNode } from './Isic5120ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AirWaybill {
+export namespace Isic5120CrosswalkEdge {
   export type PropertyKeys =
-    | 'awbId'
-    | 'carrierCode'
-    | 'consignmentStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dangerousGoodsFlag'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'manifestId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly flags: AirworthinessFlag.ObjectSet;
-    readonly manifests: $SingleLinkAccessor<CargoManifest>;
-    readonly operations: GroundOperation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5120ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AwbId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CarrierCode'
+     *   display name: 'ConceptNodeId'
      */
-    readonly carrierCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsignmentStatus'
-     */
-    readonly consignmentStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +58,9 @@ export namespace AirWaybill {
     /**
      *   property status: active
      *
-     *   display name: 'DangerousGoodsFlag'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dangerousGoodsFlag: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -90,15 +82,33 @@ export namespace AirWaybill {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace AirWaybill {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AirWaybill, AirWaybill.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5120CrosswalkEdge, Isic5120CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirWaybill.Props = keyof AirWaybill.Props,
-  > = $Osdk.Instance<AirWaybill, OPTIONS, K>;
+    K extends keyof Isic5120CrosswalkEdge.Props = keyof Isic5120CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5120CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirWaybill.Props = keyof AirWaybill.Props,
+    K extends keyof Isic5120CrosswalkEdge.Props = keyof Isic5120CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AirWaybill extends $ObjectTypeDefinition {
+export interface Isic5120CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AirWaybill';
-  primaryKeyApiName: 'awbId';
+  apiName: 'Isic5120CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AirWaybill.ObjectSet;
-    props: AirWaybill.Props;
-    linksType: AirWaybill.Links;
-    strictProps: AirWaybill.StrictProps;
-    requiredProps: 'awbId';
-    apiName: 'AirWaybill';
-    description: 'An AWB (air waybill) record governing the legal transport contract for cargo.';
-    displayName: 'Air Waybill';
+    objectSet: Isic5120CrosswalkEdge.ObjectSet;
+    props: Isic5120CrosswalkEdge.Props;
+    linksType: Isic5120CrosswalkEdge.Links;
+    strictProps: Isic5120CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5120CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5120 concepts to external registries.';
+    displayName: 'ISIC-5120 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,38 +160,30 @@ export interface AirWaybill extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flags: $ObjectMetadata.Link<AirworthinessFlag, true>;
-      manifests: $ObjectMetadata.Link<CargoManifest, false>;
-      operations: $ObjectMetadata.Link<GroundOperation, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5120ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'awbId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AwbId'
+       *   display name: 'CanonicalTargetId'
        */
-      awbId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CarrierCode'
+       *   display name: 'ConceptNodeId'
        */
-      carrierCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsignmentStatus'
-       */
-      consignmentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +193,9 @@ export interface AirWaybill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DangerousGoodsFlag'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dangerousGoodsFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +217,33 @@ export interface AirWaybill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'MappingRelation'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface AirWaybill extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AirWaybill';
+    rid: 'ri.Isic5120CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'awbId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AirWaybill = {
+export const Isic5120CrosswalkEdge = {
   type: 'object',
-  apiName: 'AirWaybill',
+  apiName: 'Isic5120CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'awbId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AirWaybill',
+    rid: 'ri.Isic5120CrosswalkEdge',
   },
-} satisfies AirWaybill & { internalDoNotUseMetadata: { rid: string } } as AirWaybill;
+} satisfies Isic5120CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5120CrosswalkEdge;
